@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { SLUG_PATTERN } from '@/lib/id';
 
-export const CATEGORY_IDS = ['cleaning', 'cooking', 'storage', 'time', 'money', 'digital'] as const;
+export const CATEGORY_IDS = ['cleaning', 'cooking', 'storage', 'time', 'money', 'digital', 'body', 'mind'] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
 export interface CategoryMeta {
@@ -22,6 +22,8 @@ export const CATEGORIES: Record<CategoryId, CategoryMeta> = {
   time: { label: '時短・習慣', description: '朝の支度、先延ばし対策、買い物の固定化に関する知恵の一覧です。', image: '/images/cat-time.jpg', imageAlt: '日の差す机に開いたノートと万年筆、砂時計、湯のみを置いた様子', indexLabel: '04' },
   money: { label: '節約・暮らしの計算', description: '固定費、電気代、衝動買いを見直す知恵の一覧です。', image: '/images/cat-money.jpg', imageAlt: '罫線の帳面と電卓、封筒、硬貨を入れた革のトレーを机に並べた様子', indexLabel: '05' },
   digital: { label: 'デジタル・デスクワーク', description: 'ファイル整理、ショートカット、通知管理に関する知恵の一覧です。', image: '/images/cat-digital.jpg', imageAlt: '木の机に置いたノートパソコンと卓上ライト、束ねた充電ケーブル', indexLabel: '06' },
+  body: { label: '運動・筋トレ', description: '自重の筋力トレーニング、ストレッチ、続けるための記録に関する知恵の一覧です。', image: '/images/cat-body.jpg', imageAlt: '日の差す窓辺の木の床に、帯を掛けて丸めたコルクのヨガマット、畳んだ布、陶器の器、黒いダンベル二つを置いた様子', indexLabel: '07' },
+  mind: { label: '瞑想・ジャーナル', description: '呼吸を使った瞑想と、朝と夜に書くジャーナルに関する知恵の一覧です。', image: '/images/cat-mind.jpg', imageAlt: '畳に置いた木の座卓に白紙のノートと万年筆、線香、お茶の入った湯のみを並べ、手前に丸い座布団を置いた様子', indexLabel: '08' },
 };
 
 export const DIFFICULTY_IDS = ['easy', 'medium', 'deep'] as const;

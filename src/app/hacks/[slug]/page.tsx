@@ -8,6 +8,7 @@ import { HackMeta } from '@/components/hacks/HackMeta';
 import { HackRow } from '@/components/hacks/HackRow';
 import { StepChecklist } from '@/components/hacks/StepChecklist';
 import { container, textLink } from '@/components/ui';
+import { assetPath } from '@/lib/asset-path';
 import { getAllHacks, getHackBySlug, getRelatedHacks } from '@/lib/hacks';
 import { CATEGORIES } from '@/types/hack';
 
@@ -76,7 +77,7 @@ export default async function HackPage({ params }: Props) {
         </header>
 
         <Image
-          src={category.image}
+          src={assetPath(category.image)}
           alt={category.imageAlt}
           width={1152}
           height={864}

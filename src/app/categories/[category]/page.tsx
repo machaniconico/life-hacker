@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HackCard } from '@/components/hacks/HackCard';
 import { buttonSecondary, container, textLink } from '@/components/ui';
+import { assetPath } from '@/lib/asset-path';
 import { sortHacks } from '@/lib/filter';
 import { getHackSummaries } from '@/lib/hacks';
 import { CATEGORIES, CATEGORY_IDS, isCategoryId } from '@/types/hack';
@@ -56,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
         </div>
         {/* 広い画面では文字側の高さに合わせて写真を敷き詰める */}
         <div className="relative order-first aspect-[16/9] md:order-last md:col-span-7 md:aspect-auto md:min-h-[22rem] print:hidden">
-          <Image src={meta.image} alt={meta.imageAlt} fill loading="eager" className="object-cover" />
+          <Image src={assetPath(meta.image)} alt={meta.imageAlt} fill loading="eager" className="object-cover" />
         </div>
       </header>
 

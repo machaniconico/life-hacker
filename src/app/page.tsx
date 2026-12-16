@@ -6,6 +6,7 @@ import { HackMeta, Duration } from '@/components/hacks/HackMeta';
 import { BookmarkToggle, CompletedToggle } from '@/components/hacks/ProgressToggles';
 import { NotebookSummary } from '@/components/home/NotebookSummary';
 import { buttonPrimary, buttonSecondary, container, field, textLink } from '@/components/ui';
+import { assetPath } from '@/lib/asset-path';
 import { sortHacks } from '@/lib/filter';
 import { getAllHacks, toSummary } from '@/lib/hacks';
 import { CATEGORIES, CATEGORY_IDS } from '@/types/hack';
@@ -18,6 +19,9 @@ const QUICK_LINKS = [
 
 /** 時短棚は偶数件にそろえて、2列でも3列でも空きが出ないようにする */
 const QUICK_SHELF_SIZE = 6;
+
+/** 主役の横に並べる件数。増やすと右列だけ伸びて、主役のカードに空白ができる */
+const PICKUP_SIDE_SIZE = 3;
 
 const zoom =
   'transition-[scale] duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100';
@@ -77,7 +81,7 @@ export default function HomePage() {
           </div>
           <div className="rounded-sm border border-line bg-card p-2 print:hidden">
             <Image
-              src="/images/hero-editorial.jpg"
+              src={assetPath('/images/hero-editorial.jpg')}
               alt="窓辺の光が差す木の机に、開いたノートと陶器のカップ、ユーカリを挿した小瓶を置いた様子"
               width={1344}
               height={756}
@@ -98,7 +102,7 @@ export default function HomePage() {
             <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:gap-6">
               <article className="flex flex-col overflow-hidden rounded-sm bg-card lg:col-span-7">
                 <Image
-                  src={CATEGORIES[lead.category].image}
+                  src={assetPath(CATEGORIES[lead.category].image)}
                   alt=""
                   width={1152}
                   height={864}
@@ -125,14 +129,14 @@ export default function HomePage() {
                 </div>
               </article>
               <ul className="flex flex-col gap-4 lg:col-span-5">
-                {others.map((hack) => (
+                {others.slice(0, PICKUP_SIDE_SIZE).map((hack) => (
                   <li
                     key={hack.slug}
                     className="group relative flex items-center gap-4 rounded-sm border border-transparent bg-card p-4 transition-colors duration-200 hover:border-accent lg:flex-1"
                   >
                     <div className="w-24 shrink-0 overflow-hidden rounded-sm sm:w-32 lg:w-24 xl:w-32 print:hidden">
                       <Image
-                        src={CATEGORIES[hack.category].image}
+                        src={assetPath(CATEGORIES[hack.category].image)}
                         alt=""
                         width={1152}
                         height={864}
@@ -160,7 +164,7 @@ export default function HomePage() {
         <h2 id="categories-heading" className="font-serif text-2xl font-semibold">
           カテゴリ索引
         </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-x-6">
+        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {CATEGORY_IDS.map((id) => {
             const category = CATEGORIES[id];
             const count = summaries.filter((hack) => hack.category === id).length;
@@ -169,7 +173,7 @@ export default function HomePage() {
                 <Link href={`/categories/${id}/`} className="group flex h-full flex-col">
                   <div className="overflow-hidden rounded-sm border border-line print:hidden">
                     <Image
-                      src={category.image}
+                      src={assetPath(category.image)}
                       alt=""
                       width={1152}
                       height={864}

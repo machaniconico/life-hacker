@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { Duration } from '@/components/hacks/HackMeta';
 import { BookmarkToggle, CompletedToggle } from '@/components/hacks/ProgressToggles';
+import { assetPath } from '@/lib/asset-path';
 import { CATEGORIES, DIFFICULTY_LABELS, type HackSummary } from '@/types/hack';
 
 export function HackCard({ hack, headingLevel = 2 }: { hack: HackSummary; headingLevel?: 2 | 3 }) {
@@ -14,7 +15,7 @@ export function HackCard({ hack, headingLevel = 2 }: { hack: HackSummary; headin
     <article className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-line bg-card transition-colors duration-200 hover:border-accent">
       <div className="overflow-hidden print:hidden">
         <Image
-          src={category.image}
+          src={assetPath(category.image)}
           alt=""
           width={1152}
           height={864}

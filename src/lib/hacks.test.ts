@@ -38,9 +38,9 @@ ${overrides}---
 `;
 
 describe('content/hacks', () => {
-  it('20本の記事があり、すべて読み込める', () => {
-    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(20);
-    expect(hacks).toHaveLength(20);
+  it('26本の記事があり、すべて読み込める', () => {
+    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(26);
+    expect(hacks).toHaveLength(26);
   });
 
   it('全記事が Zod スキーマに適合する', () => {
@@ -54,7 +54,7 @@ describe('content/hacks', () => {
     expect(new Set(hacks.map((h) => h.slug)).size).toBe(hacks.length);
   });
 
-  it('6カテゴリすべてに3本以上ある', () => {
+  it('8カテゴリすべてに3本以上ある', () => {
     for (const category of CATEGORY_IDS) {
       expect(hacks.filter((h) => h.category === category).length).toBeGreaterThanOrEqual(3);
     }

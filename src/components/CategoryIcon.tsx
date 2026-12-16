@@ -1,4 +1,4 @@
-import { Archive, CookingPot, Laptop, PiggyBank, SprayCan, Timer, type LucideIcon } from 'lucide-react';
+import { Archive, CookingPot, Dumbbell, Laptop, NotebookPen, PiggyBank, SprayCan, Timer, type LucideIcon } from 'lucide-react';
 import type { CategoryId } from '@/types/hack';
 
 const ICONS: Record<CategoryId, LucideIcon> = {
@@ -8,6 +8,8 @@ const ICONS: Record<CategoryId, LucideIcon> = {
   time: Timer,
   money: PiggyBank,
   digital: Laptop,
+  body: Dumbbell,
+  mind: NotebookPen,
 };
 
 export function CategoryIcon({ category, className }: { category: CategoryId; className?: string }) {
