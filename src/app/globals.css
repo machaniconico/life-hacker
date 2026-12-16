@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf8f4;
+  --color-subsurface: #f2efe9;
+  --color-card: #ffffff;
+  --color-ink: #1f2421;
+  --color-muted: #525b56;
+  --color-line: #e2ddd5;
+  --color-accent: #2d5a43;
+  --color-caution: #9a5b25;
+  --color-danger: #943434;
+  --radius-sm: 4px;
+}
+
+@theme inline {
+  --font-serif: var(--font-shippori), 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-sans: var(--font-noto), 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-num: var(--font-jakarta), var(--font-noto), sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    /* 対応ブラウザでは和文を文節で折り返す */
+    word-break: auto-phrase;
+    line-break: strict;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .article-body {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 600;
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .article-body h3 {
+    font-weight: 700;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .article-body p,
+  .article-body ul,
+  .article-body ol {
+    margin: 0 0 1rem;
+  }
+
+  .article-body ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .article-body ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+
+  .article-body a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  /* 辞典の対比表。上辺の太罫と行の細罫だけで区切る */
+  .article-body table {
+    width: 100%;
+    margin: 0 0 1.5rem;
+    border-collapse: collapse;
+    border-top: 2px solid var(--color-accent);
+    background: var(--color-card);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    word-break: auto-phrase;
+  }
+
+  .article-body th,
+  .article-body td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.625rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article-body thead th {
+    background: var(--color-subsurface);
+    font-weight: 700;
+  }
+
+  .article-body tbody td:first-child {
+    font-weight: 700;
+  }
+
+  .article-body code {
+    border-radius: var(--radius-sm);
+    background: var(--color-subsurface);
+    padding: 0.1em 0.3em;
+    font-family: var(--font-num);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  /* 表の中では折り返し位置ごとに背景が分断されるため、地を敷かない */
+  .article-body table code {
+    background: none;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 冷蔵庫やデスクに貼るモノクロのチェックシート */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+
+  html {
+    font-size: 11px;
+  }
+
+  body,
+  body * {
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #555 !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    min-height: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .print-section {
+    margin-top: 3mm !important;
+  }
+
+  .print-section.rounded-sm {
+    padding: 2mm 3mm !important;
+  }
+
+  .print-section.bg-subsurface {
+    padding-inline: 0 !important;
+  }
+
+  .print-steps ol {
+    margin-top: 1.5mm !important;
+  }
+
+  .print-step,
+  .print-caution {
+    break-inside: avoid;
+  }
+
+  .print-step label {
+    padding: 1.5mm 0 !important;
+  }
+
+  /* 画面でのチェック状態にかかわらず、空欄の四角を印字する */
+  .print-step input[type='checkbox'] {
+    appearance: none;
+    width: 5mm;
+    height: 5mm;
+    border: 1.5pt solid #000 !important;
+    border-radius: 0;
+  }
+
+  .article-body {
+    line-height: 1.5;
+  }
+
+  .article-body h2 {
+    font-size: 1.1rem;
+    margin: 2.5mm 0 1mm;
+  }
+
+  .article-body p,
+  .article-body ul,
+  .article-body ol {
+    margin-bottom: 1.5mm;
+  }
+
+  .article-body table {
+    margin-bottom: 1.5mm;
+    border-top: 1pt solid #000 !important;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  .article-body th,
+  .article-body td {
+    padding: 0.6mm 1.5mm;
+  }
+
+  .article-body tr {
+    break-inside: avoid;
+  }
+
+  .article-body code {
+    padding: 0;
+  }
+}
