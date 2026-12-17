@@ -38,9 +38,9 @@ ${overrides}---
 `;
 
 describe('content/hacks', () => {
-  it('32本の記事があり、すべて読み込める', () => {
-    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(32);
-    expect(hacks).toHaveLength(32);
+  it('38本の記事があり、すべて読み込める', () => {
+    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(38);
+    expect(hacks).toHaveLength(38);
   });
 
   it('全記事が Zod スキーマに適合する', () => {

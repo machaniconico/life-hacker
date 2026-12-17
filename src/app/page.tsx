@@ -21,6 +21,7 @@ const QUICK_LINKS = [
 const SHELF_SIZE = 6;
 
 const OVERSEAS_TAG = '海外発メソッド';
+const FOUNDATION_TAG = '暮らしの土台';
 
 /** 主役の横に並べる件数。増やすと右列だけ伸びて、主役のカードに空白ができる */
 const PICKUP_SIDE_SIZE = 3;
@@ -82,6 +83,10 @@ export default function HomePage() {
   const quick = sortHacks(summaries, 'shortest').filter((hack) => hack.durationMinutes <= 5);
   const overseas = sortHacks(
     summaries.filter((hack) => hack.tags.includes(OVERSEAS_TAG)),
+    'recommended',
+  );
+  const foundation = sortHacks(
+    summaries.filter((hack) => hack.tags.includes(FOUNDATION_TAG)),
     'recommended',
   );
 
@@ -262,6 +267,14 @@ export default function HomePage() {
         href={`/hacks/?tag=${encodeURIComponent(OVERSEAS_TAG)}`}
         linkLabel={`海外発の全${overseas.length}件を見る`}
         hacks={overseas.slice(0, SHELF_SIZE)}
+      />
+
+      <Shelf
+        headingId="foundation-heading"
+        title="睡眠・食事・勉強法の土台"
+        href={`/hacks/?tag=${encodeURIComponent(FOUNDATION_TAG)}`}
+        linkLabel={`土台づくりの全${foundation.length}件を見る`}
+        hacks={foundation.slice(0, SHELF_SIZE)}
       />
 
       <NotebookSummary hacks={summaries} />
