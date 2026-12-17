@@ -9,7 +9,7 @@ import { buttonPrimary, buttonSecondary, container, field, textLink } from '@/co
 import { assetPath } from '@/lib/asset-path';
 import { sortHacks } from '@/lib/filter';
 import { getAllHacks, toSummary } from '@/lib/hacks';
-import { CATEGORIES, CATEGORY_IDS } from '@/types/hack';
+import { CATEGORIES, CATEGORY_IDS, type HackSummary } from '@/types/hack';
 
 const QUICK_LINKS = [
   { href: '/hacks/?time=5', label: '5分以内' },
@@ -17,14 +17,60 @@ const QUICK_LINKS = [
   { href: '/hacks/', label: 'すべて見る' },
 ];
 
-/** 時短棚は偶数件にそろえて、2列でも3列でも空きが出ないようにする */
-const QUICK_SHELF_SIZE = 6;
+/** 棚は6件にそろえて、2列でも3列でも空きが出ないようにする */
+const SHELF_SIZE = 6;
+
+const OVERSEAS_TAG = '海外発メソッド';
 
 /** 主役の横に並べる件数。増やすと右列だけ伸びて、主役のカードに空白ができる */
 const PICKUP_SIDE_SIZE = 3;
 
 const zoom =
   'transition-[scale] duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100';
+
+function Shelf({
+  headingId,
+  title,
+  href,
+  linkLabel,
+  hacks,
+}: {
+  headingId: string;
+  title: string;
+  href: string;
+  linkLabel: string;
+  hacks: HackSummary[];
+}) {
+  return (
+    <section aria-labelledby={headingId} className={`${container} pb-14`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id={headingId} className="font-serif text-2xl font-semibold">
+          {title}
+        </h2>
+        <Link href={href} className={`${textLink} ml-auto`}>
+          {linkLabel}
+        </Link>
+      </div>
+      <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {hacks.map((hack) => (
+          <li key={hack.slug}>
+            <Link
+              href={`/hacks/${hack.slug}/`}
+              className="group flex h-full min-h-24 items-center gap-4 rounded-sm border border-transparent bg-subsurface p-4 transition-colors duration-200 hover:border-accent"
+            >
+              <span className="w-14 shrink-0 text-right text-2xl text-accent">
+                <Duration minutes={hack.durationMinutes} />
+              </span>
+              <span className="min-w-0 text-balance font-medium [word-break:auto-phrase] group-hover:text-accent">
+                {hack.title}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function HomePage() {
   const hacks = getAllHacks();
@@ -34,6 +80,10 @@ export default function HomePage() {
     'recommended',
   );
   const quick = sortHacks(summaries, 'shortest').filter((hack) => hack.durationMinutes <= 5);
+  const overseas = sortHacks(
+    summaries.filter((hack) => hack.tags.includes(OVERSEAS_TAG)),
+    'recommended',
+  );
 
   return (
     <>
@@ -198,33 +248,21 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="quick-heading" className={`${container} pb-14`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="quick-heading" className="font-serif text-2xl font-semibold">
-            5分以内の時短棚
-          </h2>
-          <Link href="/hacks/?time=5" className={textLink}>
-            5分以内の全{quick.length}件を見る
-          </Link>
-        </div>
-        <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {quick.slice(0, QUICK_SHELF_SIZE).map((hack) => (
-            <li key={hack.slug}>
-              <Link
-                href={`/hacks/${hack.slug}/`}
-                className="group flex h-full min-h-24 items-center gap-4 rounded-sm border border-transparent bg-subsurface p-4 transition-colors duration-200 hover:border-accent"
-              >
-                <span className="w-14 shrink-0 text-right text-2xl text-accent">
-                  <Duration minutes={hack.durationMinutes} />
-                </span>
-                <span className="min-w-0 text-balance font-medium [word-break:auto-phrase] group-hover:text-accent">
-                  {hack.title}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Shelf
+        headingId="quick-heading"
+        title="5分以内の時短棚"
+        href="/hacks/?time=5"
+        linkLabel={`5分以内の全${quick.length}件を見る`}
+        hacks={quick.slice(0, SHELF_SIZE)}
+      />
+
+      <Shelf
+        headingId="overseas-heading"
+        title="海外クリエイター発の知恵"
+        href={`/hacks/?tag=${encodeURIComponent(OVERSEAS_TAG)}`}
+        linkLabel={`海外発の全${overseas.length}件を見る`}
+        hacks={overseas.slice(0, SHELF_SIZE)}
+      />
 
       <NotebookSummary hacks={summaries} />
     </>
