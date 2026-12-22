@@ -37,7 +37,7 @@ export function ArticleActions({ slug, title }: { slug: string; title: string })
         <Printer aria-hidden="true" className="size-4" />
         印刷
       </button>
-      <div role="status" aria-live="polite" className="fixed inset-x-4 bottom-4 z-50 flex justify-center">
+      <div role="status" aria-live="polite" className="enter-stagger fixed inset-x-4 bottom-4 z-50 flex justify-center">
         {toast ? (
           <p className="rounded-sm bg-ink px-4 py-3 text-sm text-white">{toast.message}</p>
         ) : null}

@@ -18,8 +18,9 @@ function Filters<T extends string>({ label, options, value, onChange, labels }: 
 }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 text-sm font-bold">{label}</legend>
-      <div className="flex flex-wrap gap-2">
+      {/* 広い画面では見出しをボタン列の左に置き、人体図を最初の画面へ引き上げる */}
+      <legend className="mb-2 text-sm font-bold lg:float-left lg:mb-0 lg:w-20 lg:leading-[3rem]">{label}</legend>
+      <div className="flex flex-wrap gap-2 lg:ml-20">
         {(['all', ...options] as const).map((key) => (
           <button
             key={key}
@@ -79,18 +80,18 @@ export function TsuboExplorer() {
   return (
     <>
       <section aria-labelledby="tsubo-heading" className="print:hidden">
-        <h2 id="tsubo-heading" className="font-serif text-2xl font-semibold">ツボを探す</h2>
-        <div className="mt-5 space-y-4">
+        <h2 id="tsubo-heading" className="section-title font-serif text-2xl font-semibold">ツボを探す</h2>
+        <div className="mt-5 space-y-4 lg:mt-3 lg:space-y-2">
           <Filters<Area> label="部位" labels={TSUBO_AREAS} options={Object.keys(TSUBO_AREAS) as Area[]} value={area} onChange={setArea} />
           <Filters label="お悩み" options={TSUBO_CONCERNS} value={concern} onChange={setConcern} />
         </div>
-        <h3 ref={results} tabIndex={-1} className="mt-7 border-t-2 border-accent py-3 text-sm font-medium">
+        <h3 ref={results} tabIndex={-1} className="mt-7 border-t-2 border-accent py-3 text-sm font-medium lg:mt-3 lg:py-2">
           <span role="status">{points.length}件{selected && `　図の番号か一覧から選べます`}</span>
         </h3>
         {selected ? (
           <>
             <div className="grid items-start gap-5 md:grid-cols-[2fr_3fr] lg:gap-10">
-              <div className="bg-subsurface py-3">
+              <div className="rounded-sm border border-line bg-subsurface py-3">
                 <BodyMap points={points} selected={selected} onSelect={select} />
               </div>
               <article
@@ -98,12 +99,12 @@ export function TsuboExplorer() {
                 ref={detail}
                 tabIndex={-1}
                 aria-label={`${selected.name}の詳細`}
-                className="scroll-mt-4 bg-card p-5 sm:p-8"
+                className="rounded-sm border border-t-[0.375rem] border-line border-t-accent bg-card p-5 shadow-lift sm:p-8"
               >
                 <Detail point={selected} />
               </article>
             </div>
-            <h3 className="mt-8 font-serif text-xl font-semibold">ツボ一覧</h3>
+            <h3 className="section-title mt-8 font-serif text-xl font-semibold">ツボ一覧</h3>
             <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
               {points.map((point) => (
                 <li key={point.id} className="border-b border-line">
@@ -112,7 +113,7 @@ export function TsuboExplorer() {
                     aria-pressed={point.id === selected.id}
                     aria-controls="tsubo-detail"
                     onClick={() => select(point)}
-                    className="flex min-h-14 w-full cursor-pointer flex-wrap items-baseline gap-x-3 px-2 py-3 text-left hover:text-accent active:opacity-75 aria-pressed:bg-subsurface aria-pressed:text-accent aria-pressed:underline aria-pressed:underline-offset-4"
+                    className="flex min-h-14 w-full cursor-pointer flex-wrap items-baseline gap-x-3 border-l-4 border-transparent px-2 py-3 text-left transition-[background-color,border-color,scale] duration-200 ease-magazine hover:border-gold hover:text-accent active:scale-[0.99] aria-pressed:border-accent aria-pressed:bg-subsurface aria-pressed:text-accent aria-pressed:underline aria-pressed:underline-offset-4"
                   >
                     <span className="font-num text-sm font-bold tabular-nums text-accent">{point.indexLabel}</span>
                     <span className="font-serif text-lg font-semibold">{point.name}</span>

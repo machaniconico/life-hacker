@@ -12,25 +12,29 @@ export function HackCard({ hack, headingLevel = 2 }: { hack: HackSummary; headin
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const category = CATEGORIES[hack.category];
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-line bg-card transition-colors duration-200 hover:border-accent">
+    <article
+      data-category={hack.category}
+      className="card-lift card-sheen group flex h-full flex-col rounded-sm border border-(--cat-line) bg-card hover:border-(--cat)"
+    >
+      <div aria-hidden="true" className="h-1.5 bg-(--cat) print:hidden" />
       <div className="overflow-hidden print:hidden">
         <Image
           src={assetPath(category.image)}
           alt=""
           width={1152}
           height={864}
-          className="aspect-[16/9] h-auto w-full object-cover transition-[scale] duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="photo-zoom aspect-[16/9] h-auto w-full object-cover"
         />
       </div>
-      <p className="flex items-center gap-2 border-y border-line bg-subsurface px-5 py-2 text-sm font-medium text-accent">
+      <p className="flex items-center gap-2 border-y border-(--cat-line) bg-(--cat-tint) px-5 py-2 text-sm font-bold text-(--cat)">
         <CategoryIcon category={hack.category} className="size-4 shrink-0" />
         {category.label}
-        <span aria-hidden="true" className="ml-auto font-num font-bold tabular-nums">
+        <span aria-hidden="true" className="ml-auto font-num text-lg font-bold tabular-nums">
           {category.indexLabel}
         </span>
       </p>
       <div className="flex flex-1 flex-col p-5">
-        <Heading className="text-balance font-serif text-xl font-semibold leading-snug [word-break:auto-phrase]">
+        <Heading className="text-balance font-serif text-xl font-semibold leading-snug group-hover:text-(--cat) [word-break:auto-phrase]">
           {/* after で カード全体をリンク領域にする */}
           <Link href={`/hacks/${hack.slug}/`} className="after:absolute after:inset-0">
             {hack.title}

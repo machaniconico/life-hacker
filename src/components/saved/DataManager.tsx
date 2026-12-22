@@ -86,7 +86,7 @@ export function DataManager({ hacks }: { hacks: HackSummary[] }) {
   }
 
   return (
-    <section aria-labelledby="data-heading" className="rounded-sm border border-line bg-card p-4">
+    <section aria-labelledby="data-heading" className="rounded-sm border border-t-[0.375rem] border-line border-t-accent bg-card p-4 shadow-card">
       <h2 id="data-heading" className="font-serif text-xl font-semibold">
         記録の管理
       </h2>

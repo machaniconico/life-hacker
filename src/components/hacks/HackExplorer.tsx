@@ -44,7 +44,7 @@ export function HackExplorer({ hacks, tags }: { hacks: HackSummary[]; tags: stri
               '記録を読み込んでいます'
             ) : (
               <>
-                <span className="font-num text-2xl font-bold tabular-nums">{results.length}</span>
+                <span className="font-num text-3xl font-bold tabular-nums text-shu-deep">{results.length}</span>
                 <span className="text-muted"> / {hacks.length}件</span>
               </>
             )}

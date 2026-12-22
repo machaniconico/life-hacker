@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HackCard } from '@/components/hacks/HackCard';
-import { buttonSecondary, container, textLink } from '@/components/ui';
+import { MotionReveal } from '@/components/MotionReveal';
+import { buttonSecondary, container } from '@/components/ui';
 import { assetPath } from '@/lib/asset-path';
 import { sortHacks } from '@/lib/filter';
 import { getHackSummaries } from '@/lib/hacks';
@@ -40,17 +41,17 @@ export default async function CategoryPage({ params }: Props) {
   const columns = hacks.length % 3 === 0 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
 
   return (
-    <div className={`${container} py-8 md:py-10`}>
-      <header className="grid overflow-hidden rounded-sm bg-subsurface md:grid-cols-12">
-        <div className="flex flex-col items-start justify-center gap-3 p-6 sm:p-8 md:col-span-5">
-          <p aria-hidden="true" className="font-num text-5xl font-bold tabular-nums text-accent">
+    <div data-category={category} className={`${container} py-8 md:py-10`}>
+      <header className="enter-stagger grid overflow-hidden rounded-sm shadow-lift md:grid-cols-12 print:shadow-none">
+        <div className="on-dark flex flex-col items-start justify-center gap-3 bg-(--cat) p-6 text-white sm:p-8 md:col-span-5">
+          <p aria-hidden="true" className="font-num text-8xl font-bold leading-none tabular-nums lg:text-9xl">
             {meta.indexLabel}
           </p>
-          <h1 className="font-serif text-3xl font-bold">{meta.label}</h1>
-          <p className="text-sm text-muted">
-            <span className="font-num tabular-nums">{hacks.length}</span>件
+          <h1 className="font-serif text-3xl font-bold sm:text-4xl">{meta.label}</h1>
+          <p className="border-t border-white/50 pt-2 text-sm">
+            <span className="font-num text-2xl font-bold tabular-nums">{hacks.length}</span>件
           </p>
-          <Link href={`/hacks/?category=${category}`} className={buttonSecondary}>
+          <Link href={`/hacks/?category=${category}`} className={`${buttonSecondary} !border-white`}>
             <SlidersHorizontal aria-hidden="true" className="size-4" />
             条件を指定して探す
           </Link>
@@ -61,19 +62,22 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </header>
 
-      <ul className={`mt-8 grid gap-4 ${columns}`}>
+      <MotionReveal as="ul" className={`mt-8 grid gap-4 ${columns}`}>
         {hacks.map((hack) => (
           <li key={hack.slug}>
             <HackCard hack={hack} />
           </li>
         ))}
-      </ul>
+      </MotionReveal>
 
-      <nav aria-label="ほかのカテゴリ" className="mt-12 border-t border-line pt-4">
-        <ul className="flex flex-wrap gap-x-6">
+      <nav aria-label="ほかのカテゴリ" className="mt-12 border-t border-line pt-6">
+        <ul className="flex flex-wrap gap-2">
           {CATEGORY_IDS.filter((id) => id !== category).map((id) => (
-            <li key={id}>
-              <Link href={`/categories/${id}/`} className={textLink}>
+            <li key={id} data-category={id}>
+              <Link
+                href={`/categories/${id}/`}
+                className="inline-flex min-h-11 items-center rounded-sm border border-l-[0.375rem] border-(--cat-line) border-l-(--cat) bg-(--cat-tint) px-3 text-sm font-bold text-(--cat) transition-[translate,border-color] duration-200 ease-magazine hover:-translate-y-0.5 hover:border-(--cat) motion-reduce:hover:translate-y-0"
+              >
                 {CATEGORIES[id].label}
               </Link>
             </li>

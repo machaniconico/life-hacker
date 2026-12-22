@@ -1,29 +1,38 @@
 import Link from 'next/link';
-import { container, textLink } from '@/components/ui';
+import { container } from '@/components/ui';
 import { CATEGORIES, CATEGORY_IDS } from '@/types/hack';
+
+const link =
+  'inline-flex min-h-11 items-center gap-2 text-sm font-medium text-footer-ink transition-colors duration-200 hover:text-white';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-line bg-subsurface print:hidden">
-      <div className={`${container} py-8`}>
+    <footer className="on-dark mt-16 bg-footer text-footer-ink print:hidden">
+      <div aria-hidden="true" className="spectrum h-1.5" />
+      <div className={`${container} py-10`}>
         <nav aria-label="カテゴリ">
-          <ul className="flex flex-wrap gap-x-6">
+          <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-4">
             {CATEGORY_IDS.map((id) => (
-              <li key={id}>
-                <Link href={`/categories/${id}/`} className={textLink}>
-                  {CATEGORIES[id].label}
+              <li key={id} data-category={id}>
+                <Link href={`/categories/${id}/`} className={link}>
+                  <span aria-hidden="true" className="size-2.5 shrink-0 rounded-sm bg-(--cat-line)" />
+                  <span className="nav-underline">{CATEGORIES[id].label}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label="特集">
-          <Link href="/tsubo/" className={textLink}>ツボ特集</Link>
+        <nav aria-label="特集" className="mt-2">
+          <Link href="/tsubo/" className={`${link} !text-gold-light`}>
+            <span className="nav-underline">ツボ特集</span>
+          </Link>
         </nav>
-        <p className="mt-4 text-sm text-muted">
-          お気に入りや実践の記録は、このブラウザの中だけに保存されます。
-        </p>
-        <p className="mt-2 font-serif font-semibold">暮らしの知恵帖</p>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-footer-muted/30 pt-6">
+          <p className="text-sm text-footer-muted">
+            お気に入りや実践の記録は、このブラウザの中だけに保存されます。
+          </p>
+          <p className="font-serif text-xl font-bold">暮らしの知恵帖</p>
+        </div>
       </div>
     </footer>
   );

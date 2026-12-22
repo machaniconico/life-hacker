@@ -14,10 +14,13 @@ export function HackRow({
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <li>
-      <Link href={`/hacks/${hack.slug}/`} className="group flex items-center gap-4 py-4">
+    <li data-category={hack.category}>
+      <Link
+        href={`/hacks/${hack.slug}/`}
+        className="card-lift card-sheen group flex items-center gap-4 rounded-sm border border-l-[0.375rem] border-(--cat-line) border-l-(--cat) bg-card p-4"
+      >
         <div className="min-w-0 flex-1">
-          <Heading className="font-serif text-lg font-semibold leading-snug group-hover:text-accent">
+          <Heading className="font-serif text-lg font-semibold leading-snug group-hover:text-(--cat)">
             {hack.title}
           </Heading>
           <div className="mt-1">
@@ -25,7 +28,10 @@ export function HackRow({
           </div>
           {note ? <p className="mt-1 text-sm text-ink">{note}</p> : null}
         </div>
-        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-muted group-hover:text-accent" />
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 shrink-0 text-(--cat) transition-[translate] duration-200 ease-magazine group-hover:translate-x-1"
+        />
       </Link>
     </li>
   );

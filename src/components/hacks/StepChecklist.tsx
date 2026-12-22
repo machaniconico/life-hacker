@@ -17,7 +17,7 @@ export function StepChecklist({ slug, steps }: { slug: string; steps: HackStep[]
   return (
     <section aria-labelledby="steps-heading" className="print-steps">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id="steps-heading" className="font-serif text-2xl font-semibold">
+        <h2 id="steps-heading" className="section-title font-serif text-2xl font-semibold">
           手順
         </h2>
         <p className="text-sm text-muted print:hidden">
@@ -37,17 +37,17 @@ export function StepChecklist({ slug, steps }: { slug: string; steps: HackStep[]
         className="mt-3 h-2 overflow-hidden rounded-sm bg-line print:hidden"
       >
         <div
-          className="h-full origin-left bg-accent transition-transform duration-200"
+          className="h-full origin-left bg-(--cat) transition-transform duration-300 ease-magazine"
           style={{ transform: `scaleX(${done / steps.length})` }}
         />
       </div>
 
-      <ol className="mt-4 divide-y divide-line border-y border-line">
+      <ol className="mt-4 space-y-3 print:space-y-0 print:divide-y print:divide-line print:border-y print:border-line">
         {steps.map((step, index) => {
           const isChecked = checked.has(step.id);
           return (
             <li key={step.id} className="print-step">
-              <label className="flex cursor-pointer gap-4 py-4">
+              <label className="flex cursor-pointer gap-4 rounded-sm border border-line bg-card p-4 transition-[background-color,border-color,scale] duration-200 ease-magazine hover:border-(--cat) has-checked:border-(--cat-line) has-checked:bg-(--cat-tint) active:scale-[0.99] print:border-0">
                 <input
                   type="checkbox"
                   checked={isChecked}
@@ -55,11 +55,13 @@ export function StepChecklist({ slug, steps }: { slug: string; steps: HackStep[]
                   onChange={(e) => setStepCheck(slug, step.id, e.target.checked)}
                   aria-labelledby={`step-${step.id}-title`}
                   aria-describedby={`step-${step.id}-detail`}
-                  className="mt-1 size-5 shrink-0 cursor-pointer accent-accent"
+                  className="mt-1 size-5 shrink-0 cursor-pointer accent-(--cat)"
                 />
                 <span>
                   <span id={`step-${step.id}-title`} className="block font-bold">
-                    <span className="mr-2 font-num tabular-nums text-accent">{index + 1}</span>
+                    <span className="mr-2 inline-block min-w-6 rounded-sm bg-(--cat) px-1.5 text-center font-num text-sm tabular-nums text-white">
+                      {index + 1}
+                    </span>
                     {step.title}
                   </span>
                   <span
@@ -77,7 +79,7 @@ export function StepChecklist({ slug, steps }: { slug: string; steps: HackStep[]
 
       <div aria-live="polite" className="print:hidden">
         {allDone && !completed ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-accent bg-card p-4">
+          <div className="enter-stagger mt-4 flex flex-wrap items-center justify-between gap-3 rounded-sm border-2 border-accent bg-card p-4 shadow-lift">
             <p className="font-medium">すべての手順にチェックが入りました</p>
             <button type="button" onClick={() => toggleCompleted(slug)} className={buttonPrimary}>
               <CircleCheck aria-hidden="true" className="size-4" />

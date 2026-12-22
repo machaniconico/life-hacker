@@ -67,7 +67,7 @@ export function SavedNotebook({ hacks }: { hacks: HackSummary[] }) {
               tabIndex={active === tab.id ? 0 : -1}
               onClick={() => setActive(tab.id)}
               onKeyDown={(e) => onTabKeyDown(e, index)}
-              className="-mb-px min-h-11 flex-1 cursor-pointer whitespace-nowrap border-b-2 border-transparent px-2 text-sm font-medium text-muted aria-selected:border-accent aria-selected:text-accent sm:flex-none sm:px-5"
+              className="-mb-px min-h-11 flex-1 cursor-pointer whitespace-nowrap border-b-2 border-transparent px-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-ink aria-selected:border-shu aria-selected:font-bold aria-selected:text-shu-deep sm:flex-none sm:px-5"
             >
               {tab.label}{' '}
               <span className="font-num tabular-nums">{rows[tab.id].length}</span>
@@ -95,7 +95,7 @@ export function SavedNotebook({ hacks }: { hacks: HackSummary[] }) {
                 </Link>
               </div>
             ) : (
-              <ul className="divide-y divide-line">
+              <ul className="mt-4 grid gap-3">
                 {rows[tab.id].map(({ hack, note }) => (
                   <HackRow key={hack.slug} hack={hack} note={note} headingLevel={2} />
                 ))}
@@ -107,16 +107,16 @@ export function SavedNotebook({ hacks }: { hacks: HackSummary[] }) {
 
       <div className="space-y-10">
         <section aria-labelledby="achievement-heading">
-          <h2 id="achievement-heading" className="font-serif text-xl font-semibold">
+          <h2 id="achievement-heading" className="section-title font-serif text-xl font-semibold">
             カテゴリ別の達成率
           </h2>
           <ul className="mt-4 space-y-4">
             {summary.achievements.map(({ category, done, total }) => (
-              <li key={category}>
+              <li key={category} data-category={category}>
                 <div className="flex items-center justify-between gap-2 text-sm">
                   <Link
                     href={`/categories/${category}/`}
-                    className="inline-flex min-h-11 items-center gap-2 hover:text-accent"
+                    className="inline-flex min-h-11 items-center gap-2 font-medium text-(--cat) hover:underline"
                   >
                     <CategoryIcon category={category} />
                     {CATEGORIES[category].label}
@@ -134,7 +134,7 @@ export function SavedNotebook({ hacks }: { hacks: HackSummary[] }) {
                   className="mt-1 h-2 overflow-hidden rounded-sm bg-line"
                 >
                   <div
-                    className="h-full origin-left bg-accent"
+                    className="h-full origin-left bg-(--cat) transition-transform duration-300 ease-magazine"
                     style={{ transform: `scaleX(${total === 0 ? 0 : done / total})` }}
                   />
                 </div>

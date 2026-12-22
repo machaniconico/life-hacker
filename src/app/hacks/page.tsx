@@ -14,7 +14,8 @@ export default function HacksPage() {
 
   return (
     <div className={`${container} py-10`}>
-      <h1 className="mb-8 font-serif text-3xl font-bold">辞典一覧</h1>
+      <h1 className="section-title font-serif text-3xl font-bold sm:text-4xl">辞典一覧</h1>
+      <div aria-hidden="true" className="spectrum enter-photo mb-8 mt-4 h-1.5 print:hidden" />
       <Suspense
         fallback={
           // 静的 HTML と JavaScript 読込前にも全記事へ移動できるようにする

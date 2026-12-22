@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { HackRow } from '@/components/hacks/HackRow';
+import { MotionReveal } from '@/components/MotionReveal';
 import { TsuboExplorer } from '@/components/tsubo/TsuboExplorer';
 import { container, textLink } from '@/components/ui';
 import { getHackSummaries } from '@/lib/hacks';
@@ -16,37 +17,50 @@ const relatedSlugs = [
   'morning-walk-fifteen-minutes',
 ];
 
+const PRESS_STEPS = [
+  { text: '指の腹でやさしく3秒押す', tone: 'money' },
+  { text: '3秒かけて離す', tone: 'cooking' },
+  { text: '呼吸を止めない', tone: 'time' },
+];
+
 export default function TsuboPage() {
   const related = getHackSummaries().filter(({ slug }) => relatedSlugs.includes(slug));
 
   return (
-    <div className={`${container} py-8 md:py-10 print:py-0`}>
-      <header>
-        <p className="text-sm font-bold tracking-widest text-accent">特集　手軽なセルフケア</p>
-        <h1 className="mt-3 font-serif text-3xl font-bold sm:text-5xl print:text-2xl">身体のツボ位置図鑑</h1>
-        <p className="mt-4 max-w-[42em] leading-relaxed">
-          骨や関節を目印に、自分の指幅で探せる定番のツボ10か所。東洋医学で伝わる使い方を、日々の休憩に取り入れる目安として紹介します。感じ方には個人差があります。
-        </p>
+    <div className={`${container} py-5 print:py-0`}>
+      <header className="tsubo-band on-dark enter-photo rounded-sm p-1.5 shadow-card print:p-0 print:shadow-none">
+        <div className="enter-stagger grid gap-3 rounded-sm border border-gold px-5 py-4 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10 lg:px-8 print:block print:border-0 print:p-0">
+          <div>
+            <p>
+              <span className="inline-block rounded-sm bg-gold-light px-2.5 py-0.5 text-xs font-bold tracking-widest text-footer print:px-0">
+                特集　手軽なセルフケア
+              </span>
+            </p>
+            <h1 className="mt-2 font-serif text-3xl font-bold sm:text-4xl print:text-2xl">身体のツボ位置図鑑</h1>
+            <div aria-hidden="true" className="mt-2 h-1 w-24 bg-shu print:hidden" />
+          </div>
+          <p className="max-w-[42em] leading-relaxed">
+            骨や関節を目印に、自分の指幅で探せる定番のツボ10か所。東洋医学で伝わる使い方を、日々の休憩に取り入れる目安として紹介します。感じ方には個人差があります。
+          </p>
+        </div>
       </header>
 
-      <section className="print-section my-8 border-y border-line py-4 print:mb-3 print:py-2">
-        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-          <h2 className="font-serif text-lg font-semibold">基本の押し方</h2>
-          <ol className="flex flex-wrap gap-x-6 gap-y-2">
-            {['指の腹でやさしく3秒押す', '3秒かけて離す', '呼吸を止めない'].map((step, i) => (
-              <li key={step}>
-                <span aria-hidden="true" className="mr-2 font-num font-bold text-accent">0{i + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <a href="#safety" className={`${textLink} mt-1 print:hidden`}>押す前に安全上の注意点を確認する</a>
+      <section className="print-section my-4 flex flex-col gap-x-6 gap-y-2 rounded-sm border border-line bg-card px-4 py-2 lg:flex-row lg:items-center print:mb-3 print:block print:border-x-0 print:px-0 print:py-2">
+        <h2 className="section-title shrink-0 font-serif text-lg font-semibold">基本の押し方</h2>
+        <ol className="enter-stagger flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5 print:mt-1 print:flex-row print:flex-wrap print:gap-x-6">
+          {PRESS_STEPS.map((step, i) => (
+            <li key={step.text} data-category={step.tone} className="flex items-center gap-2 text-sm font-medium">
+              <span aria-hidden="true" className="grid size-7 place-content-center rounded-sm bg-(--cat) font-num font-bold text-white print:size-auto">0{i + 1}</span>
+              {step.text}
+            </li>
+          ))}
+        </ol>
+        <a href="#safety" className={`${textLink} lg:ml-auto print:hidden`}>押す前に安全上の注意点を確認する</a>
       </section>
 
       <TsuboExplorer />
 
-      <section id="safety" className="print-caution print-section mt-10 scroll-mt-4 rounded-sm border border-caution bg-card p-5">
+      <section id="safety" className="print-caution print-section mt-10 rounded-sm border border-l-[0.5rem] border-caution bg-caution-tint p-5">
         <h2 className="font-serif text-xl font-semibold text-caution">安全に押すための注意点</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>ツボ押しは医療行為や診断の代わりにはなりません。症状が続く場合や悪化する場合は受診してください。</li>
@@ -64,14 +78,12 @@ export default function TsuboPage() {
       </nav>
 
       <section className="mt-10 print:hidden">
-        <h2 className="font-serif text-2xl font-semibold">関連する暮らしの知恵</h2>
-        <ul className="mt-4 divide-y divide-line border-y border-line">
-          {related.map(({ slug, title }) => (
-            <li key={slug}>
-              <Link href={`/hacks/${slug}/`} className={`${textLink} py-3`}>{title}</Link>
-            </li>
+        <h2 className="section-title font-serif text-2xl font-semibold">関連する暮らしの知恵</h2>
+        <MotionReveal as="ul" className="mt-4 grid gap-3 md:grid-cols-2">
+          {related.map((hack) => (
+            <HackRow key={hack.slug} hack={hack} />
           ))}
-        </ul>
+        </MotionReveal>
       </section>
     </div>
   );

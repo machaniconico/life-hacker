@@ -7,10 +7,23 @@
   --color-ink: #1f2421;
   --color-muted: #525b56;
   --color-line: #e2ddd5;
-  --color-accent: #2d5a43;
-  --color-caution: #9a5b25;
+  --color-accent: #1b6548;
+  /* 雑誌の朱と山吹。shu は装飾用、文字や白抜きの地には shu-deep を使う */
+  --color-shu: #d14b28;
+  --color-shu-deep: #b23d1f;
+  --color-gold: #c78a14;
+  --color-gold-light: #f6d27a;
+  --color-footer: #12261e;
+  --color-footer-ink: #f3efe3;
+  --color-footer-muted: #b8c6bc;
+  --color-caution: #8c5120;
+  --color-caution-tint: #fdf5ea;
   --color-danger: #943434;
   --radius-sm: 4px;
+  --ease-magazine: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgb(31 36 33 / 0.05), 0 6px 16px -10px rgb(31 36 33 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(31 36 33 / 0.06), 0 12px 24px -10px rgb(31 36 33 / 0.2),
+    0 28px 48px -24px rgb(31 36 33 / 0.28);
 }
 
 @theme inline {
@@ -19,9 +32,93 @@
   --font-num: var(--font-jakarta), var(--font-noto), sans-serif;
 }
 
+/*
+ * 8カテゴリの索引色。要素に data-category を付けると --cat / --cat-tint / --cat-line が切り替わり、
+ * 子孫へ継承される。--cat は白地と各 tint の上で 4.5:1 以上(category-theme.test.ts で検査)。
+ */
+:root {
+  --cat: var(--color-accent);
+  --cat-tint: var(--color-subsurface);
+  --cat-line: var(--color-line);
+  --cat-cleaning: #0e7490;
+  --cat-cooking: #c2410c;
+  --cat-storage: #3730a3;
+  --cat-time: #b45309;
+  --cat-money: #15803d;
+  --cat-digital: #1d4ed8;
+  --cat-body: #be123c;
+  --cat-mind: #6d28d9;
+}
+
+[data-category='cleaning'] {
+  --cat: var(--cat-cleaning);
+  --cat-tint: #ecfeff;
+  --cat-line: #a5f3fc;
+}
+
+[data-category='cooking'] {
+  --cat: var(--cat-cooking);
+  --cat-tint: #fff7ed;
+  --cat-line: #fed7aa;
+}
+
+[data-category='storage'] {
+  --cat: var(--cat-storage);
+  --cat-tint: #eef2ff;
+  --cat-line: #c7d2fe;
+}
+
+[data-category='time'] {
+  --cat: var(--cat-time);
+  --cat-tint: #fffbeb;
+  --cat-line: #fde68a;
+}
+
+[data-category='money'] {
+  --cat: var(--cat-money);
+  --cat-tint: #f0fdf4;
+  --cat-line: #bbf7d0;
+}
+
+[data-category='digital'] {
+  --cat: var(--cat-digital);
+  --cat-tint: #eff6ff;
+  --cat-line: #bfdbfe;
+}
+
+[data-category='body'] {
+  --cat: var(--cat-body);
+  --cat-tint: #fff1f2;
+  --cat-line: #fecdd3;
+}
+
+[data-category='mind'] {
+  --cat: var(--cat-mind);
+  --cat-tint: #f5f3ff;
+  --cat-line: #ddd6fe;
+}
+
+/* カテゴリ以外で索引色を借りる区画(トップの3つの棚) */
+[data-tone='shu'] {
+  --cat: var(--color-shu-deep);
+  --cat-line: #f3c9bc;
+}
+
+[data-tone='ai'] {
+  --cat: var(--cat-storage);
+  --cat-line: #c7d2fe;
+}
+
+[data-tone='hisui'] {
+  --cat: var(--color-accent);
+  --cat-line: #c3ddd0;
+}
+
 @layer base {
   html {
     color-scheme: light;
+    /* 固定ヘッダーの下に、移動先やフォーカス中の要素が隠れないようにする */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -58,6 +155,8 @@
     font-size: 1.375rem;
     font-weight: 600;
     margin: 2.5rem 0 0.75rem;
+    border-left: 0.375rem solid var(--cat);
+    padding-left: 0.75rem;
   }
 
   .article-body h3 {
@@ -91,7 +190,7 @@
     width: 100%;
     margin: 0 0 1.5rem;
     border-collapse: collapse;
-    border-top: 2px solid var(--color-accent);
+    border-top: 3px solid var(--cat);
     background: var(--color-card);
     font-size: 0.875rem;
     line-height: 1.6;
@@ -108,7 +207,7 @@
   }
 
   .article-body thead th {
-    background: var(--color-subsurface);
+    background: var(--cat-tint);
     font-weight: 700;
   }
 
@@ -130,6 +229,231 @@
     background: none;
     padding: 0;
   }
+
+  /* 8色の帯。ヘッダーとフッターの上端、表紙まわりに使う */
+  .spectrum {
+    background: linear-gradient(
+      90deg,
+      var(--cat-cleaning) 0 12.5%,
+      var(--cat-cooking) 0 25%,
+      var(--cat-storage) 0 37.5%,
+      var(--cat-time) 0 50%,
+      var(--cat-money) 0 62.5%,
+      var(--cat-digital) 0 75%,
+      var(--cat-body) 0 87.5%,
+      var(--cat-mind) 0
+    );
+  }
+
+  /* 表紙の地。淡い色の光と、和紙を思わせる細かな点 */
+  .hero-paper {
+    background:
+      radial-gradient(rgb(31 36 33 / 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      radial-gradient(60rem 30rem at 0% 0%, rgb(209 75 40 / 0.1), transparent 70%),
+      radial-gradient(50rem 32rem at 100% 10%, rgb(199 138 20 / 0.16), transparent 70%),
+      radial-gradient(44rem 26rem at 55% 110%, rgb(14 116 144 / 0.1), transparent 70%),
+      var(--color-paper);
+  }
+
+  /* 見出しの左に置く色の帯。色は --cat を継ぐ */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-title::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 1.4em;
+    background: var(--cat);
+  }
+
+  /* 見出しの下に引く山吹の蛍光線 */
+  .marker {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .marker::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.06em;
+    z-index: -1;
+    height: 0.34em;
+    background: var(--color-gold-light);
+  }
+
+  /* ツボ特集の帯。深緑から青緑へ */
+  .tsubo-band {
+    background: linear-gradient(120deg, #0f3a2b 0%, #14573f 52%, #0d545b 100%);
+    color: #fff;
+  }
+
+  /* 検索欄。中の要素にフォーカスがある間、色の光をまとう */
+  .search-glow {
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s var(--ease-magazine);
+  }
+
+  .search-glow:focus-within {
+    box-shadow:
+      0 0 0 4px rgb(199 138 20 / 0.4),
+      0 14px 32px -12px rgb(209 75 40 / 0.55);
+  }
+
+  /* リンクの下線が左から伸びる。現在地は data-current で引いたままにする */
+  .nav-underline {
+    position: relative;
+  }
+
+  .nav-underline::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.375rem;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-shu), var(--color-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-magazine);
+  }
+
+  .nav-underline[data-current]::after,
+  a:focus-visible .nav-underline::after {
+    transform: scaleX(1);
+  }
+
+  /* 濃い地の上ではフォーカス枠を白にする */
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  .card-lift {
+    box-shadow: var(--shadow-card);
+    transition:
+      translate 0.3s var(--ease-magazine),
+      box-shadow 0.3s var(--ease-magazine),
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .card-lift:focus-within {
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* 斜めの光沢。重ねるだけでクリックは下へ通す */
+  .card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.55) 50%, transparent 62%);
+    transform: translateX(-110%);
+  }
+
+  .photo-zoom {
+    transition: scale 0.5s var(--ease-magazine);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-underline:hover::after,
+    a:hover .nav-underline::after {
+      transform: scaleX(1);
+    }
+
+    .card-lift:hover {
+      translate: 0 -0.25rem;
+      box-shadow: var(--shadow-lift);
+    }
+
+    .card-sheen:hover::after {
+      transform: translateX(110%);
+      transition: transform 0.7s var(--ease-magazine);
+    }
+
+    .group:hover .photo-zoom {
+      scale: 1.05;
+    }
+  }
+
+  /* 表紙など最初に見える部分は透明で待たせない。描画直後の静止画でも全文が読める濃さから始める */
+  .enter-stagger > * {
+    animation: lift 220ms var(--ease-magazine) backwards;
+  }
+
+  .enter-stagger > :nth-child(n + 2) {
+    animation-delay: 60ms;
+  }
+
+  /* 表紙写真は透明にせず動かすだけにして、最初の描画を遅らせない */
+  .enter-photo {
+    animation: settle 220ms var(--ease-magazine) backwards;
+  }
+
+  /*
+   * MotionReveal が画面外の要素にだけ data-reveal を付ける。
+   * 属性がなければ(JavaScript なし、IntersectionObserver なし)常に表示される。
+   */
+  [data-reveal='pending']:not(:focus-within) > * {
+    opacity: 0;
+  }
+
+  [data-reveal='shown'] > * {
+    animation: rise 0.6s var(--ease-magazine) backwards;
+  }
+
+  [data-reveal='shown'] > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  [data-reveal='shown'] > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  [data-reveal='shown'] > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  [data-reveal='shown'] > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+
+  [data-reveal='shown'] > :nth-child(6) {
+    animation-delay: 300ms;
+  }
+
+  [data-reveal='shown'] > :nth-child(n + 7) {
+    animation-delay: 360ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0.92;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(1rem) scale(0.985);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -137,8 +461,32 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* 遅延が残ると、順番待ちの要素が消えたままになる */
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .enter-stagger > *,
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .card-lift:hover,
+  .group:hover .photo-zoom {
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .enter-photo {
+    animation: none !important;
+  }
+
+  .card-sheen::after {
+    display: none;
   }
 }
 
@@ -161,8 +509,30 @@
     box-shadow: none !important;
   }
 
+  body *::before,
+  body *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
   body {
     min-height: 0 !important;
+  }
+
+  /* 装飾は印字せず、登場演出の途中でも全文を出す */
+  .section-title::before,
+  .card-sheen::after,
+  .marker::after,
+  .nav-underline::after {
+    display: none !important;
+  }
+
+  .enter-stagger > *,
+  .enter-photo,
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   main {
@@ -182,7 +552,8 @@
     padding: 2mm 3mm !important;
   }
 
-  .print-section.bg-subsurface {
+  .print-section.print-flat {
+    border: 0 !important;
     padding-inline: 0 !important;
   }
 
@@ -215,6 +586,8 @@
   .article-body h2 {
     font-size: 1.1rem;
     margin: 2.5mm 0 1mm;
+    border-left: 0;
+    padding-left: 0;
   }
 
   .article-body p,

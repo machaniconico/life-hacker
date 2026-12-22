@@ -12,7 +12,7 @@ import {
   TIME_LABELS,
   type FilterCriteria,
 } from '@/lib/filter';
-import { CATEGORIES, CATEGORY_IDS, DIFFICULTY_IDS, DIFFICULTY_LABELS } from '@/types/hack';
+import { CATEGORIES, CATEGORY_IDS, DIFFICULTY_IDS, DIFFICULTY_LABELS, isCategoryId } from '@/types/hack';
 
 interface Option {
   value: string;
@@ -42,8 +42,9 @@ function ChipGroup({
             key={option.value}
             type="button"
             aria-pressed={value === option.value}
+            data-category={isCategoryId(option.value) ? option.value : undefined}
             onClick={() => onChange(option.value)}
-            className="min-h-11 min-w-11 lg:min-h-10 cursor-pointer rounded-sm border border-line bg-card px-3 text-sm font-medium transition-colors duration-200 hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
+            className="min-h-11 min-w-11 lg:min-h-10 cursor-pointer rounded-sm border border-(--cat-line) bg-card px-3 text-sm font-medium transition-[color,background-color,border-color,scale] duration-200 ease-magazine hover:border-(--cat) hover:text-(--cat) active:scale-[0.98] data-category:border-l-4 data-category:border-l-(--cat) aria-pressed:border-(--cat) aria-pressed:bg-(--cat) aria-pressed:text-white forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
           >
             {option.label}
           </button>
