@@ -19,8 +19,8 @@
 
 `content/hacks/<slug>.md` を作ります。frontmatter の定義は `src/types/hack.ts` の
 `hackFrontmatterSchema` で、違反があるとビルドが失敗します。ファイル名と `slug` は一致させ、
-`publishedAt` は引用符で囲んでください。`src/lib/hacks.test.ts` は記事数 48 を検査しているため、
-本数を変えるときは合わせて更新します。
+`publishedAt` は引用符で囲んでください。`src/lib/hacks.test.ts` では全62本の総数と
+カテゴリ別の本数を検査します。記事を追加したら、両方の期待値を更新してください。
 
 公開後は `slug` と `steps[].id` を変えないでください。利用者の記録がこの値を参照しています。
 

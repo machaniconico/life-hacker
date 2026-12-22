@@ -1,7 +1,7 @@
 // @vitest-environment node
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_CRITERIA, TIME_FILTERS, filterHacks, type TimeFilter } from '@/lib/filter';
+import { DEFAULT_CRITERIA, TIME_FILTERS, filterHacks, sortHacks, type TimeFilter } from '@/lib/filter';
 import {
   CONTENT_DIR,
   getRelatedHacks,
@@ -38,9 +38,9 @@ ${overrides}---
 `;
 
 describe('content/hacks', () => {
-  it('48本の記事があり、すべて読み込める', () => {
-    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(48);
-    expect(hacks).toHaveLength(48);
+  it('62本の記事があり、すべて読み込める', () => {
+    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(62);
+    expect(hacks).toHaveLength(62);
   });
 
   it('全記事が Zod スキーマに適合する', () => {
@@ -54,10 +54,34 @@ describe('content/hacks', () => {
     expect(new Set(hacks.map((h) => h.slug)).size).toBe(hacks.length);
   });
 
-  it('8カテゴリすべてに6本ずつある', () => {
+  it('8カテゴリの記事数が期待値と一致する', () => {
+    const expected = {
+      cleaning: 7,
+      cooking: 8,
+      storage: 6,
+      time: 9,
+      money: 6,
+      digital: 7,
+      body: 9,
+      mind: 10,
+    };
     for (const category of CATEGORY_IDS) {
-      expect(hacks.filter((h) => h.category === category), category).toHaveLength(6);
+      const count = hacks.filter((h) => h.category === category).length;
+      expect(count, category).toBe(expected[category]);
     }
+  });
+
+  it('トップの「暮らしの土台」棚に睡眠・食事・勉強法の既存記事が2本ずつ残る', () => {
+    const foundation = hacks.filter((hack) => hack.tags.includes('暮らしの土台'));
+    const shelf = sortHacks(foundation.map(toSummary), 'recommended').slice(0, 6);
+    expect(shelf.map((hack) => hack.slug).sort()).toEqual([
+      'active-recall-blank-sheet',
+      'protein-first-plate-ratio',
+      'sleep-90-minute-wind-down',
+      'sleep-worry-dump-pad',
+      'smart-hydration-snack-design',
+      'spaced-repetition-1-3-7-30',
+    ]);
   });
 
   it('steps は2〜5件で、空の項目や重複 id がない', () => {
