@@ -10,6 +10,7 @@ import { container } from '@/components/ui';
 const NAV = [
   { href: '/hacks/', label: '辞典一覧' },
   { href: '/#categories', label: 'カテゴリ' },
+  { href: '/tsubo/', label: 'ツボ特集' },
   { href: '/saved/', label: 'マイ手帖' },
 ];
 

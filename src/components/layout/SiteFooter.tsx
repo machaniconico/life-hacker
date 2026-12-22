@@ -17,6 +17,9 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
+        <nav aria-label="特集">
+          <Link href="/tsubo/" className={textLink}>ツボ特集</Link>
+        </nav>
         <p className="mt-4 text-sm text-muted">
           お気に入りや実践の記録は、このブラウザの中だけに保存されます。
         </p>

@@ -277,6 +277,19 @@ export default function HomePage() {
         hacks={foundation.slice(0, SHELF_SIZE)}
       />
 
+      <section aria-labelledby="tsubo-feature" className={`${container} pb-14`}>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-accent py-7">
+          <div>
+            <p className="text-sm font-bold tracking-widest text-accent">特集</p>
+            <h2 id="tsubo-feature" className="mt-2 font-serif text-2xl font-semibold">身体のツボ位置図鑑</h2>
+            <p className="mt-2 text-muted">手の甲の合谷から足裏の湧泉まで、定番のツボ10か所の見つけ方と押し方を図でたどります。</p>
+          </div>
+          <Link href="/tsubo/" className={textLink}>
+            ツボ特集を読む <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+      </section>
+
       <NotebookSummary hacks={summaries} />
     </>
   );
