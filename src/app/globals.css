@@ -253,6 +253,50 @@
       radial-gradient(50rem 32rem at 100% 10%, rgb(199 138 20 / 0.16), transparent 70%),
       radial-gradient(44rem 26rem at 55% 110%, rgb(14 116 144 / 0.1), transparent 70%),
       var(--color-paper);
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /*
+   * 表紙の地を漂う光。上下の余白(6%)は、動いても区画の外へ出ない幅にしてある。
+   * 各光は端に届く前に消えるので、動かしても切れ目が見えない。
+   */
+  .hero-paper::before {
+    content: '';
+    position: absolute;
+    inset: 6% 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(26% 40% at 28% 42%, rgb(209 75 40 / 0.13), transparent 100%),
+      radial-gradient(28% 44% at 68% 46%, rgb(199 138 20 / 0.2), transparent 100%),
+      radial-gradient(24% 38% at 48% 62%, rgb(27 101 72 / 0.12), transparent 100%);
+  }
+
+  /* 写真背面の色枠。動きを止めたときもこの位置に残る */
+  .hero-frame-drift {
+    transform: translate(12px, 12px);
+  }
+
+  /* リボン帯を横切る細い光。止まっている間は左の外に置く */
+  /*
+   * 光沢の不透明度は 0.12 を超えない。--color-shu-deep(#b23d1f)に重ねても
+   * 白文字とのコントラストは約4.7:1で、4.5:1 を下回らない(0.4 では約2.75:1だった)。
+   */
+  .ribbon-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ribbon-shimmer::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 30%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.1), transparent);
+    transform: translateX(-160%) skewX(-20deg);
   }
 
   /* 見出しの左に置く色の帯。色は --cat を継ぐ */
@@ -436,6 +480,116 @@
   }
 }
 
+/*
+ * 表示直後の短いゆらぎと、写真に触れたときの反応。自動の動きはどれも
+ * 遅延を含めて4.5秒以内に止まる(WCAG 2.2.2)。繰り返しは有限回だけにする。
+ * 動きを減らす設定と印刷では、規則ごと適用しない。
+ * どれも transform だけを動かすので、文字は薄くならず、レイアウトもずれない。
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-paper::before {
+    animation: hero-drift 4.5s ease-out backwards;
+  }
+
+  /* 1.6秒を2回。0.8秒の遅延と合わせて4秒で着地する */
+  .hero-float {
+    animation: hero-float 1.6s ease-in-out 0.8s 2;
+    transition: transform 260ms var(--ease-magazine);
+  }
+
+  .hero-frame-drift {
+    animation: hero-frame-drift 3.6s ease-in-out 0.4s backwards;
+    transition: transform 260ms var(--ease-magazine);
+  }
+
+  /* 8色の見出しが左から順に顔を出す */
+  .hero-tab {
+    animation: hero-tab-wave 420ms ease-out calc(var(--i) * 45ms) backwards;
+    transition: transform 200ms var(--ease-magazine);
+  }
+
+  /* 1.4秒を2回。0.6秒の遅延と合わせて3.4秒で終わる */
+  .ribbon-shimmer::after {
+    animation: ribbon-shimmer 1.4s ease-in-out 0.6s 2;
+  }
+
+  .marker::after {
+    transform-origin: left;
+    animation: marker-land 240ms ease-out backwards;
+  }
+
+  /* 写真に触れると、色枠・緑のバッジ・8色の見出しが連れ立って動く */
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .hero-frame-drift {
+      transform: translate(18px, 18px);
+    }
+
+    .group:hover .hero-float {
+      transform: translateY(-7px) rotate(-1.5deg);
+    }
+
+    .group:hover .hero-tab {
+      transform: translateY(-8px);
+    }
+
+    .group:hover .hero-tab:nth-child(even) {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(-4%, -1.5%, 0) scale(1.06);
+  }
+}
+
+@keyframes hero-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hero-frame-drift {
+  0% {
+    transform: translate(4px, 4px);
+  }
+  65% {
+    transform: translate(15px, 9px);
+  }
+  100% {
+    transform: translate(12px, 12px);
+  }
+}
+
+@keyframes hero-tab-wave {
+  0% {
+    transform: translateY(4px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 左の外から右の外へ通り抜ける */
+@keyframes ribbon-shimmer {
+  from {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(450%) skewX(-20deg);
+  }
+}
+
+@keyframes marker-land {
+  from {
+    transform: scaleX(0.92);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -522,6 +676,8 @@
   /* 装飾は印字せず、登場演出の途中でも全文を出す */
   .section-title::before,
   .card-sheen::after,
+  .hero-paper::before,
+  .ribbon-shimmer::after,
   .marker::after,
   .nav-underline::after {
     display: none !important;

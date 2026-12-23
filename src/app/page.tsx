@@ -2,6 +2,7 @@ import { ArrowRight, CalendarClock, LayoutGrid, Monitor, Search, Timer } from 'l
 import Form from 'next/form';
 import Image from 'next/image';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { HackMeta, Duration } from '@/components/hacks/HackMeta';
 import { BookmarkToggle, CompletedToggle } from '@/components/hacks/ProgressToggles';
@@ -124,12 +125,12 @@ export default function HomePage() {
       <section className="hero-paper border-b border-line">
         {/* 広い画面では表紙として1画面に収め、次の見出しだけが下にのぞく高さにする */}
         <div
-          className={`${container} grid gap-7 py-6 sm:gap-10 sm:py-8 md:py-10 lg:min-h-[min(calc(100svh-10rem),52rem)] lg:grid-cols-[6fr_7fr] lg:items-center lg:gap-12`}
+          className={`${container} relative z-10 grid gap-7 py-6 sm:gap-10 sm:py-8 md:py-10 lg:min-h-[min(calc(100svh-10rem),52rem)] lg:grid-cols-[6fr_7fr] lg:items-center lg:gap-12`}
         >
           <div className="enter-stagger">
             <p>
-              <span className="inline-block bg-shu-deep py-1.5 pl-3 pr-6 text-sm font-bold text-white [clip-path:polygon(0_0,100%_0,calc(100%-0.75rem)_50%,100%_100%,0_100%)]">
-                全{hacks.length}の知恵を収録
+              <span className="ribbon-shimmer inline-block bg-shu-deep py-1.5 pl-3 pr-6 text-sm font-bold text-white [clip-path:polygon(0_0,100%_0,calc(100%-0.75rem)_50%,100%_100%,0_100%)]">
+                <span className="relative z-10">全{hacks.length}の知恵を収録</span>
               </span>
             </p>
             <h1 className="mt-4 font-serif text-3xl font-bold leading-snug sm:text-4xl lg:text-3xl xl:text-[2.125rem]">
@@ -163,24 +164,32 @@ export default function HomePage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`${buttonSecondary} w-full !gap-1.5 !px-2.5 border-b-4 ${link.accent} !ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0`}
+                    className={`${buttonSecondary} w-full !gap-1.5 !px-2.5 border-b-4 ${link.accent} !ease-[cubic-bezier(0.34,1.56,0.64,1)] group hover:-translate-y-1 motion-reduce:hover:translate-y-0`}
                   >
-                    <Icon aria-hidden="true" className="size-4" />
+                    <Icon
+                      aria-hidden="true"
+                      className="size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:pointer-fine:group-hover:-rotate-6 motion-safe:pointer-fine:group-hover:scale-110"
+                    />
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="enter-photo relative mb-3 mr-3 print:hidden">
+          <div className="enter-photo group relative mb-3 mr-3 print:hidden">
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-sm bg-[linear-gradient(135deg,var(--color-gold),var(--color-shu)_55%,var(--color-accent))]"
+              className="hero-frame-drift absolute inset-0 rounded-sm bg-[linear-gradient(135deg,var(--color-gold),var(--color-shu)_55%,var(--color-accent))]"
             />
             {/* 8分野の索引見出し。表紙の上辺からのぞかせる */}
             <div aria-hidden="true" className="absolute inset-x-4 -top-3 flex items-end gap-1.5">
               {CATEGORY_IDS.map((id, i) => (
-                <span key={id} data-category={id} className={`flex-1 rounded-sm bg-(--cat) ${i % 2 ? 'h-4' : 'h-5'}`} />
+                <span
+                  key={id}
+                  data-category={id}
+                  className={`hero-tab flex-1 rounded-sm bg-(--cat) ${i % 2 ? 'h-4' : 'h-5'}`}
+                  style={{ '--i': i } as CSSProperties}
+                />
               ))}
             </div>
             <div className="relative rounded-sm border border-line bg-card p-2 shadow-lift">
@@ -194,7 +203,7 @@ export default function HomePage() {
                 className="aspect-video h-auto w-full rounded-sm object-cover object-[60%_50%] sm:aspect-[16/10] lg:aspect-[4/3]"
               />
             </div>
-            <p className="absolute -bottom-4 right-0 rounded-sm border-l-4 border-gold bg-accent px-4 py-2 font-serif text-white shadow-lift">
+            <p className="hero-float absolute -bottom-4 right-0 rounded-sm border-l-4 border-gold bg-accent px-4 py-2 font-serif text-white shadow-lift">
               <span className="block text-sm font-bold text-footer-ink">仕事と暮らしを整える</span>
               <span className="block font-bold sm:text-lg">{CATEGORY_IDS.length}分野の手順つき</span>
             </p>
