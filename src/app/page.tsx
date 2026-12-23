@@ -1,4 +1,4 @@
-import { ArrowRight, LayoutGrid, Leaf, Search, Timer } from 'lucide-react';
+import { ArrowRight, CalendarClock, LayoutGrid, Monitor, Search, Timer } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -14,8 +14,9 @@ import { getAllHacks, toSummary } from '@/lib/hacks';
 import { CATEGORIES, CATEGORY_IDS, type HackSummary } from '@/types/hack';
 
 const QUICK_LINKS = [
+  { href: '/hacks/?category=digital', label: 'デジタル・仕事', Icon: Monitor, accent: '!border-(--cat-digital) [&>svg]:text-(--cat-digital)' },
+  { href: '/hacks/?category=time', label: '時短・習慣', Icon: CalendarClock, accent: '!border-gold [&>svg]:text-gold' },
   { href: '/hacks/?time=5', label: '5分以内', Icon: Timer, accent: '!border-shu [&>svg]:text-shu' },
-  { href: '/hacks/?difficulty=easy', label: 'かんたん', Icon: Leaf, accent: '!border-gold [&>svg]:text-gold' },
   { href: '/hacks/', label: 'すべて見る', Icon: LayoutGrid, accent: '!border-accent [&>svg]:text-accent' },
 ];
 
@@ -24,6 +25,15 @@ const SHELF_SIZE = 6;
 
 const OVERSEAS_TAG = '海外発メソッド';
 const FOUNDATION_TAG = '暮らしの土台';
+const WORK_FOCUS_TAG = '仕事と集中';
+
+const PICKUP_SLUGS = [
+  'science-backed-focus-block',
+  'digital-detox-half-day-reset',
+  'dopamine-detox-low-stimulation-reset',
+  'three-three-three-workday',
+];
+const WORK_FOCUS_SLUGS = [...PICKUP_SLUGS, 'workday-shutdown-ritual', 'phone-focus-mode'];
 
 /** 主役の横に並べる件数。増やすと右列だけ伸びて、主役のカードに空白ができる */
 const PICKUP_SIDE_SIZE = 3;
@@ -65,7 +75,7 @@ function Shelf({
               href={`/hacks/${hack.slug}/`}
               className="card-lift card-sheen group flex h-full min-h-24 items-center gap-4 rounded-sm border border-(--cat-line) bg-card p-3 hover:border-(--cat)"
             >
-              <span className="grid h-16 w-16 shrink-0 place-content-center rounded-sm bg-(--cat) text-sm text-white [&_.font-num]:text-3xl">
+              <span className="grid h-16 min-w-16 shrink-0 place-content-center rounded-sm bg-(--cat) px-2 text-sm text-white [&_.font-num]:text-3xl">
                 <Duration minutes={hack.durationMinutes} />
               </span>
               <span className="min-w-0">
@@ -91,10 +101,14 @@ function Shelf({
 export default function HomePage() {
   const hacks = getAllHacks();
   const summaries = hacks.map(toSummary);
-  const [lead, ...others] = sortHacks(
-    summaries.filter((hack) => hack.featured),
+  const bySlug = new Map(summaries.map((hack) => [hack.slug, hack]));
+  const preferred = PICKUP_SLUGS.map((slug) => bySlug.get(slug)).filter((hack) => hack !== undefined);
+  const fallback = sortHacks(
+    summaries.filter((hack) => hack.featured && !PICKUP_SLUGS.includes(hack.slug)),
     'recommended',
   );
+  const [lead, ...others] = [...preferred, ...fallback].slice(0, 1 + PICKUP_SIDE_SIZE);
+  const workFocus = WORK_FOCUS_SLUGS.map((slug) => bySlug.get(slug)).filter((hack) => hack !== undefined);
   const quick = sortHacks(summaries, 'shortest').filter((hack) => hack.durationMinutes <= 5);
   const overseas = sortHacks(
     summaries.filter((hack) => hack.tags.includes(OVERSEAS_TAG)),
@@ -110,7 +124,7 @@ export default function HomePage() {
       <section className="hero-paper border-b border-line">
         {/* 広い画面では表紙として1画面に収め、次の見出しだけが下にのぞく高さにする */}
         <div
-          className={`${container} grid gap-10 py-8 md:py-10 lg:min-h-[min(calc(100svh-10rem),52rem)] lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-12`}
+          className={`${container} grid gap-7 py-6 sm:gap-10 sm:py-8 md:py-10 lg:min-h-[min(calc(100svh-10rem),52rem)] lg:grid-cols-[6fr_7fr] lg:items-center lg:gap-12`}
         >
           <div className="enter-stagger">
             <p>
@@ -118,15 +132,13 @@ export default function HomePage() {
                 全{hacks.length}の知恵を収録
               </span>
             </p>
-            <h1 className="mt-4 font-serif text-4xl font-bold leading-snug sm:text-5xl xl:text-[3.5rem]">
-              <span className="inline-block">今日の家事に、</span>
+            <h1 className="mt-4 font-serif text-3xl font-bold leading-snug sm:text-4xl lg:text-3xl xl:text-[2.125rem]">
+              集中・時短・回復まで、
               <br />
-              <span className="inline-block">
-                ひとつ<span className="marker">近道</span>を。
-              </span>
+              今日から使える<wbr /><span className="whitespace-nowrap"><span className="marker">ライフハック</span>。</span>
             </h1>
-            <p className="mt-4 text-balance leading-relaxed text-muted [word-break:auto-phrase]">掃除や料理の工夫を、手順チェックリストつきで。</p>
-            <Form action="/hacks/" role="search" className="mt-7">
+            <p className="mt-4 text-balance leading-relaxed text-muted [word-break:auto-phrase]">仕事の時短、集中、デトックスから睡眠や日々の暮らしまで、手順チェックリストつきで。</p>
+            <Form action="/hacks/" role="search" className="mt-5 sm:mt-7">
               <label htmlFor="home-q" className="mb-2 block text-sm font-medium">
                 {hacks.length}件の知恵から探す
               </label>
@@ -137,21 +149,21 @@ export default function HomePage() {
                   type="search"
                   maxLength={100}
                   autoComplete="off"
-                  placeholder="例: 重曹、冷凍"
-                  className={field}
+                  placeholder="例: 集中、デトックス、睡眠、習慣"
+                  className={`${field} min-w-0 !px-2 placeholder:text-[0.8125rem] sm:!px-3 sm:placeholder:text-sm`}
                 />
-                <button type="submit" className={`${buttonPrimary} shrink-0`}>
+                <button type="submit" className={`${buttonPrimary} shrink-0 !px-2.5 sm:!px-4`}>
                   <Search aria-hidden="true" className="size-4" />
                   検索
                 </button>
               </div>
             </Form>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:grid xl:flex xl:gap-x-1.5">
               {QUICK_LINKS.map(({ Icon, ...link }) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`${buttonSecondary} !gap-1.5 !px-2.5 sm:!px-4 border-b-4 ${link.accent} !ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0`}
+                    className={`${buttonSecondary} w-full !gap-1.5 !px-2.5 border-b-4 ${link.accent} !ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0`}
                   >
                     <Icon aria-hidden="true" className="size-4" />
                     {link.label}
@@ -179,11 +191,11 @@ export default function HomePage() {
                 height={756}
                 loading="eager"
                 fetchPriority="high"
-                className="aspect-[16/10] h-auto w-full rounded-sm object-cover object-[60%_50%] lg:aspect-[4/3]"
+                className="aspect-video h-auto w-full rounded-sm object-cover object-[60%_50%] sm:aspect-[16/10] lg:aspect-[4/3]"
               />
             </div>
             <p className="absolute -bottom-4 right-0 rounded-sm border-l-4 border-gold bg-accent px-4 py-2 font-serif text-white shadow-lift">
-              <span className="block text-sm font-bold text-footer-ink">掃除から瞑想まで</span>
+              <span className="block text-sm font-bold text-footer-ink">仕事と暮らしを整える</span>
               <span className="block font-bold sm:text-lg">{CATEGORY_IDS.length}分野の手順つき</span>
             </p>
           </div>
@@ -236,7 +248,7 @@ export default function HomePage() {
                 </div>
               </article>
               <ul className="flex flex-col gap-4 lg:col-span-5">
-                {others.slice(0, PICKUP_SIDE_SIZE).map((hack) => (
+                {others.map((hack) => (
                   <li
                     key={hack.slug}
                     data-category={hack.category}
@@ -311,6 +323,24 @@ export default function HomePage() {
       </section>
 
       <Shelf
+        tone="ai"
+        headingId="work-focus-heading"
+        title="仕事・集中・デトックスの棚"
+        href={`/hacks/?tag=${encodeURIComponent(WORK_FOCUS_TAG)}`}
+        linkLabel="仕事と集中の記事を見る"
+        hacks={workFocus}
+      />
+
+      <Shelf
+        tone="hisui"
+        headingId="foundation-heading"
+        title="睡眠・食事・勉強法の土台"
+        href={`/hacks/?tag=${encodeURIComponent(FOUNDATION_TAG)}`}
+        linkLabel={`土台づくりの全${foundation.length}件を見る`}
+        hacks={foundation.slice(0, SHELF_SIZE)}
+      />
+
+      <Shelf
         tone="shu"
         headingId="quick-heading"
         title="5分以内の時短棚"
@@ -326,15 +356,6 @@ export default function HomePage() {
         href={`/hacks/?tag=${encodeURIComponent(OVERSEAS_TAG)}`}
         linkLabel={`海外発の全${overseas.length}件を見る`}
         hacks={overseas.slice(0, SHELF_SIZE)}
-      />
-
-      <Shelf
-        tone="hisui"
-        headingId="foundation-heading"
-        title="睡眠・食事・勉強法の土台"
-        href={`/hacks/?tag=${encodeURIComponent(FOUNDATION_TAG)}`}
-        linkLabel={`土台づくりの全${foundation.length}件を見る`}
-        hacks={foundation.slice(0, SHELF_SIZE)}
       />
 
       <section aria-labelledby="tsubo-feature" className={`${container} pb-14`}>

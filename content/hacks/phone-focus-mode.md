@@ -3,7 +3,7 @@ slug: phone-focus-mode
 title: 通知を仕分けてスマホの集中モードを設計する
 summary: すぐ届いてほしい相手だけを通し、ほかは時間を決めて確認します。通知に呼ばれる回数を減らす設定です。
 category: digital
-tags: [スマホ, 通知管理, 集中]
+tags: [スマホ, 通知管理, 集中, 仕事と集中]
 durationMinutes: 10
 difficulty: medium
 featured: false

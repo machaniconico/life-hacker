@@ -3,7 +3,7 @@ slug: three-three-three-workday
 title: 終わらないToDoリストから今日の分を選ぶ「3-3-3メソッド」
 summary: 大事な仕事一つに3時間、短い急ぎの用事を3つ、日々の維持作業を3つ。前日のうちに予定表へ書き込み、今日の終わりを決めておきます。
 category: time
-tags: [海外発メソッド, 時間術, 優先順位]
+tags: [海外発メソッド, 時間術, 優先順位, 仕事と集中]
 durationMinutes: 10
 difficulty: medium
 featured: false

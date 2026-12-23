@@ -3,7 +3,7 @@ slug: workday-shutdown-ritual
 title: 仕事の残像を翌日に持ち越さない「5分シャットダウン儀式」
 summary: 終業前の5分で、残った用事と次の予定を書き出してから画面を閉じます。帰ったあとに「何か忘れていないか」と考える回数を減らす狙いです。
 category: digital
-tags: [海外発メソッド, 仕事術, 段取り]
+tags: [海外発メソッド, 仕事術, 段取り, 仕事と集中]
 durationMinutes: 5
 difficulty: easy
 featured: false

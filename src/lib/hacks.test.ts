@@ -38,9 +38,9 @@ ${overrides}---
 `;
 
 describe('content/hacks', () => {
-  it('62本の記事があり、すべて読み込める', () => {
-    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(62);
-    expect(hacks).toHaveLength(62);
+  it('65本の記事があり、すべて読み込める', () => {
+    expect(fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.md'))).toHaveLength(65);
+    expect(hacks).toHaveLength(65);
   });
 
   it('全記事が Zod スキーマに適合する', () => {
@@ -59,11 +59,11 @@ describe('content/hacks', () => {
       cleaning: 7,
       cooking: 8,
       storage: 6,
-      time: 9,
+      time: 10,
       money: 6,
-      digital: 7,
+      digital: 8,
       body: 9,
-      mind: 10,
+      mind: 11,
     };
     for (const category of CATEGORY_IDS) {
       const count = hacks.filter((h) => h.category === category).length;
@@ -154,6 +154,14 @@ describe('getRelatedHacks', () => {
     const [base] = summaries;
     const unrelated = { ...base, slug: 'u', category: 'digital' as const, tags: ['無関係'] };
     expect(getRelatedHacks(base.slug, [base, unrelated])).toEqual([]);
+  });
+});
+
+describe('ホームの検索プレースホルダと記事の対応', () => {
+  const summaries = hacks.map(toSummary);
+
+  it.each(['集中', 'デトックス', '睡眠', '習慣'])('「%s」で記事が2件以上見つかる', (q) => {
+    expect(filterHacks(summaries, { ...DEFAULT_CRITERIA, q }).length).toBeGreaterThanOrEqual(2);
   });
 });
 

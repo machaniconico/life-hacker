@@ -30,7 +30,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: { default: '暮らしの知恵帖 | 毎日使えるライフハック辞典', template: '%s | 暮らしの知恵帖' },
   description:
-    '掃除、料理、収納、時短、節約、デジタルの実践的な工夫を、手順チェックリスト付きでまとめた辞典です。',
+    '仕事の時短、集中、デジタル整理、睡眠から掃除や料理まで、仕事と暮らしの工夫を手順チェックリスト付きでまとめたライフハック辞典です。',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

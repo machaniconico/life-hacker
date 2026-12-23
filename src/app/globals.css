@@ -98,7 +98,7 @@
   --cat-line: #ddd6fe;
 }
 
-/* カテゴリ以外で索引色を借りる区画(トップの3つの棚) */
+/* カテゴリ以外で索引色を借りる区画(トップの棚) */
 [data-tone='shu'] {
   --cat: var(--color-shu-deep);
   --cat-line: #f3c9bc;
