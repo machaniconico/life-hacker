@@ -62,7 +62,7 @@ export function SiteHeader({ slugs }: { slugs: string[] }) {
             <span aria-hidden="true" className="absolute -right-1 -top-1 size-2.5 rounded-sm bg-shu" />
             <span aria-hidden="true" className="absolute -bottom-1 -left-1 size-2 rounded-sm bg-gold" />
           </span>
-          暮らしの知恵帖
+          HACK NOTE
         </Link>
         <nav aria-label="主要メニュー" className="hidden md:block">
           <ul className="flex gap-2">{links}</ul>

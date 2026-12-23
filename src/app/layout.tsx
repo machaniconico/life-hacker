@@ -28,7 +28,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: { default: '暮らしの知恵帖 | 毎日使えるライフハック辞典', template: '%s | 暮らしの知恵帖' },
+  title: { default: 'HACK NOTE | 毎日使えるライフハック辞典', template: '%s | HACK NOTE' },
   description:
     '仕事の時短、集中、デジタル整理、睡眠から掃除や料理まで、仕事と暮らしの工夫を手順チェックリスト付きでまとめたライフハック辞典です。',
 };

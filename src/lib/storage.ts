@@ -124,7 +124,7 @@ export function parseImport(text: string): ImportResult {
     !isSavedData(json) ||
     !(Array.isArray(json.bookmarks) || Array.isArray(json.completed) || isRecord(json.stepChecks))
   ) {
-    return { ok: false, error: '暮らしの知恵帖の記録ではないか、形式が壊れています。' };
+    return { ok: false, error: 'HACK NOTEの記録ではないか、形式が壊れています。' };
   }
   return { ok: true, state: sanitize(json) };
 }

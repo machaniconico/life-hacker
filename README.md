@@ -1,4 +1,4 @@
-# 暮らしの知恵帖 (Kurashi no Chie)
+# HACK NOTE
 
 手順チェックリスト付きのライフハック辞典。Next.js (App Router) の静的出力サイトです。
 

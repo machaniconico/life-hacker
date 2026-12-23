@@ -31,7 +31,7 @@ export function SiteFooter() {
           <p className="text-sm text-footer-muted">
             お気に入りや実践の記録は、このブラウザの中だけに保存されます。
           </p>
-          <p className="font-serif text-xl font-bold">暮らしの知恵帖</p>
+          <p className="font-serif text-xl font-bold">HACK NOTE</p>
         </div>
       </div>
     </footer>
